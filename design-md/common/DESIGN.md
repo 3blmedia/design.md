@@ -8,10 +8,12 @@ colors:
   wash: "#F1F1F0"
   primary: "#3687FF"
   on-primary: "#FFFFFF"
+  primary-strong: "#1269DE"
   mist: "#98BCCD"
   sage: "#93BEB5"
   slate: "#43576B"
   slate-muted: "#9DAABD"
+  slate-muted-text: "#636F81"
   focus-deep: "#0F2829"
   focus-green: "#2B6A3F"
   compass-violet: "#2E283C"
@@ -78,7 +80,8 @@ Navy ink, cool wash backgrounds, one blue accent (`#3687FF`). IBM Plex Sans for 
 |------|-----|-----|
 | Ink | `#181E28` | Primary text, dark bands, wordmark |
 | Wash | `#F1F1F0` | Light page background |
-| Primary accent | `#3687FF` | CTAs, links, highlights |
+| Primary accent | `#3687FF` | CTA fills, icons, highlights, type 24px+ (or bold 19px+) |
+| Primary strong | `#1269DE` | Small text and links on light grounds; fills carrying small white labels (4.5:1+) |
 | Mist | `#98BCCD` | Secondary accent, charts, links on dark |
 | Sage | `#93BEB5` | Supporting accent |
 
@@ -87,7 +90,8 @@ Navy ink, cool wash backgrounds, one blue accent (`#3687FF`). IBM Plex Sans for 
 |------|-----|-----|
 | Ink | `#181E28` | Titles, primary text |
 | Slate | `#43576B` | Secondary text, icons |
-| Slate muted | `#9DAABD` | Tertiary, meta |
+| Slate muted | `#9DAABD` | Tertiary, meta on dark grounds |
+| Slate muted text | `#636F81` | Tertiary, meta on light grounds (4.5:1 on wash) |
 | Wash | `#F1F1F0` | App backgrounds, panels |
 | Primary | `#3687FF` | Interactive accent |
 
@@ -115,7 +119,8 @@ Get Plex Sans and Plex Serif from Google Fonts or Adobe Fonts per the guidelines
 ## 4. Component stylings
 
 - Primary CTA: `#3687FF` fill with white label, or ink/white outline pills at about 22px radius.
-- Links: `#3687FF` on marketing and UI. Mist `#98BCCD` on dark editorial.
+- Links: `#1269DE` (primary strong) on light grounds. Mist `#98BCCD` on dark editorial.
+- Contrast: `#3687FF` is 3.1:1 on wash and 3.5:1 on white, so it carries small text or small white labels only as `#1269DE`. `#9DAABD` is 2.1:1 on wash, so light grounds use `#636F81`.
 - Surfaces: wash or white on light pages. Ink or navy bands for contrast sections.
 - Do not invent purple gradients or terracotta accents.
 
