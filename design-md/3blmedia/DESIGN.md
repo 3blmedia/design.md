@@ -30,7 +30,7 @@ typography:
     fontWeight: 600
     letterSpacing: 2px
     textTransform: uppercase
-    color: "#3687FF"
+    color: "#1269DE"
   body:
     fontFamily: "IBM Plex Sans, sans-serif"
     fontSize: 16px
@@ -76,7 +76,7 @@ White page. Photography-led feature story, horizontal Trending Now cards, then a
 |---------|------|
 | Page H1 | Plex Sans 300 / 40px |
 | Feature headline | Plex Serif 600 / about 32px |
-| Category label | Plex Sans 600 / 14px / uppercase / letter-spacing 2px / `#3687FF` |
+| Category label | Plex Sans 600 / 14px / uppercase / letter-spacing 2px / `#1269DE` (primary strong; `#3687FF` is 3.5:1 at this size) |
 | Feed titles | Plex Sans bold |
 | Body / dek | Plex Sans 16 / 400 |
 | Meta links | Plex Sans 12 / 500 blue |
@@ -86,7 +86,7 @@ Primary fonts are IBM Plex Sans and Serif. Ignore incidental icon fonts.
 ## 4. Component stylings
 
 **Subscribe CTA**
-- Background `#3687FF`, white text, radius 8px, weight 700. Not marketing pills.
+- Background `#3687FF` with white text at bold 19px+, or `#1269DE` (primary strong) for smaller labels. Radius 8px, weight 700. Not marketing pills.
 
 **Login**
 - Text link, black, about 20px / 700. Not a filled button.
