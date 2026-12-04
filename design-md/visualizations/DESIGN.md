@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: 3BL-visualizations
-description: "Charts for 3BL Focus-style dashboards. Dark panels on near-black backgrounds, primary series #3687FF, mist and sage secondary series, thin gridlines. Matches 3bl.com dashboard mockups. Uses Gin neutrals when embedded in the client portal."
+description: "Charts for 3BL Focus-style dashboards. Dark panels on near-black backgrounds, primary series #3687FF, then sage, peach and mist comparison series, an 8-slot categorical set for more categories, thin gridlines. Matches 3bl.com dashboard mockups. Uses Gin neutrals when embedded in the client portal."
 
 colors:
   stage: "#0B0F16"
@@ -12,18 +12,36 @@ colors:
   label: "#F1F1F0"
   label-muted: "#9DAABD"
   series-1: "#3687FF"
-  series-2: "#98BCCD"
-  series-3: "#93BEB5"
-  series-4: "#7DB7FE"
+  series-2: "#22A593"
+  series-3: "#D07759"
+  series-4: "#379FC7"
   series-positive: "#AAFBAB"
   series-warning: "#d8b234"
   series-danger: "#cc3d3d"
+  cat-1: "#3987E5"
+  cat-2: "#199E70"
+  cat-3: "#C98500"
+  cat-4: "#008300"
+  cat-5: "#9085E9"
+  cat-6: "#E66767"
+  cat-7: "#D55181"
+  cat-8: "#D95926"
   tooltip-bg: "#222330"
   tooltip-text: "#FFFFFF"
   light-stage: "#edeff5"
   light-panel: "#FFFFFF"
   light-axis: "#545560"
   light-grid: "rgba(34,35,48,0.08)"
+  light-series-positive: "#57A55A"
+  light-series-warning: "#B49000"
+  light-cat-1: "#2A78D6"
+  light-cat-2: "#08A974"
+  light-cat-3: "#C88805"
+  light-cat-4: "#018101"
+  light-cat-5: "#4A3AA7"
+  light-cat-6: "#CF3538"
+  light-cat-7: "#DE729B"
+  light-cat-8: "#D15015"
 
 typography:
   chart-title:
@@ -67,7 +85,7 @@ Dark panels, one blue series as the main series, muted supporting series, hairli
 | Stage | `#0B0F16` |
 | Panel | `#182334` |
 | Series primary | `#3687FF` |
-| Series secondary | `#98BCCD` / `#93BEB5` / `#7DB7FE` |
+| Series 2 / 3 / 4 (sage / peach / mist) | `#22A593` / `#D07759` / `#379FC7` |
 | Positive | `#AAFBAB` |
 | Axis / muted | `#9DAABD` |
 | Labels | `#F1F1F0` |
@@ -78,9 +96,27 @@ Dark panels, one blue series as the main series, muted supporting series, hairli
 | Stage | `#edeff5` |
 | Panel | `#FFFFFF` |
 | Axis | `#545560` |
-| Series | same blues and sage |
+| Series | same four series |
+| Positive / warning | `#57A55A` / `#B49000` (the dark-panel steps fall below 3:1 on white) |
 
-Do not default to rainbow categorical palettes. Cap categorical color at 4 or 5 series from the brand set.
+Use series 1 to 4 in that order, never reordered: the order keeps neighbors apart for colour-blind readers, and each step reads at 3:1 or better on light and dark panels. In scatter, bubble and small multiples, where any two series can sit side by side, use series 1 to 3 only (mist and sage are too close there).
+
+**Categorical set (more than four categories, and the Moments calendar)**
+
+For charts with more than four categories, use `cat-1` to `cat-8` in slot order, never cycled. Past eight, group into Other or facet. Light values go on light panels, dark values on dark panels.
+
+| Slot | Hue | Light | Dark |
+|------|-----|-------|------|
+| 1 | blue | `#2A78D6` | `#3987E5` |
+| 2 | aqua | `#08A974` | `#199E70` |
+| 3 | yellow | `#C88805` | `#C98500` |
+| 4 | green | `#018101` | `#008300` |
+| 5 | violet | `#4A3AA7` | `#9085E9` |
+| 6 | red | `#CF3538` | `#E66767` |
+| 7 | magenta | `#DE729B` | `#D55181` |
+| 8 | orange | `#D15015` | `#D95926` |
+
+Light steps are all 3:1 or better on white and pass colour-blind and normal-vision separation for adjacent slots. Dark-mode slots 6 and 7 (red, magenta) are too close to tell apart reliably, so label those series directly. Do not default to rainbow palettes: use the four brand series up to four categories.
 
 ## 3. Typography rules
 
@@ -108,12 +144,13 @@ Charts are flat. Panel elevation uses Gin L1 in the portal. Marketing mockups se
 
 **Do**
 - Lead with `#3687FF` as the main series.
-- Use mist and sage for comparison series.
+- Use sage, peach and mist (series 2 to 4) for comparison series, in that order.
+- Switch to `cat-1` to `cat-8` past four categories.
 - Label series directly when legends would clutter.
 
 **Don't**
 - Neon glow lines, gradient bars, or 3D pie charts.
-- Mix random reds or purples unless the value is a status color.
+- Mix in reds or purples outside the categorical set unless the value is a status color.
 - Put IBM Plex Serif on axis ticks.
 
 ## 8. Responsive behavior
@@ -125,4 +162,4 @@ Stack multi-card rails vertically. Hide secondary legends first. Keep the KPI. T
 - "Dark Focus dashboard card: panel `#182334` on `#0B0F16`, series `#3687FF`, axis `#9DAABD`, Plex Sans metrics."
 - "Portal embed: white panel on Gin `#edeff5`, same series blues."
 - "KPI large light weight. Meta uppercase 11px."
-- "Max 4 categorical colors from brand mist, sage, and blue."
+- "Up to 4 series: blue, sage, peach, mist in that order. More categories: cat-1 to cat-8 in slot order."

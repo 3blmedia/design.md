@@ -11,8 +11,10 @@ colors:
   disabled-bg: "#eaeaea"
   focus: "rgb(0, 125, 250)"
   focus-ring: "rgb(0, 125, 250, 0.6)"
+  focus-strong: "#0274E8"
   danger: "#cc3d3d"
   warning: "#d8b234"
+  warning-text: "#846A01"
   success: "#058260"
   success-text: "#1d6844"
   bg-layer: "#ffffff"
@@ -74,6 +76,8 @@ Dense admin UI. Light gray header strip, white content panels, blue focus rings,
 | `--gin-border-color` | `#d4d4d8` | Dividers |
 | `--gin-border-color-form-element` | `#8e929c` | Inputs |
 | Status success / warning / danger | `#058260` / `#d8b234` / `#cc3d3d` | Messages |
+| Focus strong | `#0274E8` | Primary button fill with small white labels (4.5:1; white on focus blue is 3.9:1) |
+| Warning text | `#846A01` | Warning message text (`#d8b234` is 2.0:1 on white) |
 
 Optional: map primary buttons to `#3687FF` to match 3BL marketing. Keep Gin neutrals for structure.
 
@@ -83,7 +87,7 @@ Gin stack: Ginter, Inter, then system UI fonts. Sizes from `--gin-font-size-*`, 
 
 ## 4. Component stylings
 
-- Buttons: primary uses focus blue. Secondary is ghost or border on white. Disabled is `#767676` on `#eaeaea`.
+- Buttons: primary uses focus blue, or `#0274E8` (focus strong) when the label is small. Secondary is ghost or border on white. Disabled is `#767676` on `#eaeaea`.
 - Inputs: white fill, `#8e929c` border, focus ring from `--gin-color-focus` at about 0.6 alpha.
 - Tables: hairline row borders via `--gin-border-color-table`. Stronger header border.
 - Messages: tinted status backgrounds (`--gin-status-*-bg`) with matching text tokens.

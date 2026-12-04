@@ -15,6 +15,7 @@ colors:
   ra-nav: "#242C3A"
   ra-blue: "#485F83"
   ra-hover: "#00ADEE"
+  ra-hover-text: "#007FB0"
   ra-canvas: "#FFFFFF"
   mist: "#98BCCD"
   wash: "#F1F1F0"
@@ -76,7 +77,8 @@ Pick one variant explicitly. Do not average them into a mid-gray theme.
 | Canvas | white | Page |
 | `--blue-dark` | `#242C3A` | Wordmark and nav ink |
 | `--blue` | `#485F83` | Secondary blue |
-| `--hover` | `#00ADEE` | Interactive hover |
+| `--hover` | `#00ADEE` | Interactive hover fills, underlines, icons |
+| Hover text | `#007FB0` | Hover text color (`#00ADEE` is 2.6:1 on white) |
 | Body ink | `#404040` | Default text |
 
 ## 3. Typography rules
